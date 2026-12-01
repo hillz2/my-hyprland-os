@@ -1,3 +1,12 @@
+## Build Update - 2026-12-01 15:36:49 (Run #46678346096)
+
+* **Kernel:** `7.3.6-300.fc45.x86_64`
+* **Image:** `ghcr.io/hillz2/my-hyprland-os:latest`
+
+### Package Updates / Manifest Summary
+- Initial build or baseline tracking enabled.
+
+
 ## Build Update - 2026-11-23 03:38:41 (Run #45105447847)
 
 * **Kernel:** `7.3.4-300.fc45.x86_64`
