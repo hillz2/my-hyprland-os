@@ -54,8 +54,24 @@ cp -a edl.py edlclient Loaders "$EDL_DIR"/
 rm -rf "$EDL_DIR/Loaders/.git"
 find "$EDL_DIR" -name '__pycache__' -type d -prune -exec rm -rf {} +
 
-# Pre-compile so the first run does not try to write bytecode into read-only /usr.
-python3 -m compileall -q "$EDL_DIR/edlclient" "$EDL_DIR/edl.py"
+# keystone-engine has no Python 3.15 build and edl only uses it from the
+# standalone asmtools script, so silence the cosmetic import notice.
+if grep -q 'Keystone library is missing (optional).' "$EDL_DIR/edlclient/Library/utils.py"; then
+    sed -i 's/^\( *\)print("Keystone library is missing (optional).")$/\1pass  # keystone-engine: no Python 3.15 build (optional)/' \
+        "$EDL_DIR/edlclient/Library/utils.py"
+fi
+
+# ostree sets every file's mtime to 0, which invalidates timestamp-based .pyc
+# caches: precompiled bytecode would be ignored and modules recompiled on every
+# run. Use hash-based invalidation, which does not depend on mtime.
+python3 -m compileall -q -f --invalidation-mode checked-hash \
+    "$EDL_DIR/edlclient" "$EDL_DIR/edl.py"
+
+# Fedora's docopt RPM ships a timestamp-based pyc that is invalid in an ostree
+# deployment, and docopt.py has invalid escape sequences, so the recompile
+# prints SyntaxWarning on every edl invocation. Ship a valid hash-based pyc.
+DOCOPT_PY=$(python3 -c 'import docopt; print(docopt.__file__)')
+python3 -m compileall -q -f --invalidation-mode checked-hash "$DOCOPT_PY"
 
 # `edl` wrapper: edl.py adds its own directory to sys.path, which is why the
 # tree above must stay intact.
