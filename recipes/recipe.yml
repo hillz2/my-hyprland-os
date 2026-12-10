@@ -139,6 +139,17 @@ modules:
       - wf-recorder
       - android-tools
 
+      # --- Qualcomm EDL (bkerler/edl, vendored by install_edl.sh) ---
+      # RPMs provide edl's runtime Python deps; upstream's optional extras
+      # (keystone-engine, pylzma) are skipped because they do not build on
+      # Python 3.15 and are not needed for the core edl commands.
+      - python3-docopt
+      - python3-pyusb
+      - python3-pyserial
+      - python3-pycryptodomex
+      - python3-colorama
+      - python3-capstone
+
   # 3b. Install the official Ookla Speedtest CLI (not Fedora's speedtest-cli)
   - type: script
     scripts:
@@ -150,6 +161,13 @@ modules:
   - type: script
     scripts:
       - install_aic8800d80.sh
+
+  # 3d. Install bkerler/edl (Qualcomm Sahara/Firehose EDL client) from a pinned
+  #     commit. Runtime deps come from the RPMs above; the udev rules live in
+  #     files/system/etc/udev/rules.d/51-edl.rules.
+  - type: script
+    scripts:
+      - install_edl.sh
 
   # 4. Copy Config Files
   - type: files

@@ -26,6 +26,7 @@ It is designed to be a "batteries-included" base system that decouples the immut
 
 ### Core Utilities & Custom Additions
 * **Wallust:** Pre-installed via COPR for dynamic color scheme generation.
+* **Qualcomm EDL:** `edl` (bkerler/edl) with the firehose loader database and udev rules for 9008 mode.
 * **Messaging & IPC:** `libnotify` (desktop notifications) and `dbus-tools` (session bus polling).
 * **Included GUI Applications:** Waterfox (Flatpak), Nautilus, Xarchiver, MPV, Eye of GNOME, GNOME Calculator, Pavucontrol, GNOME Text Editor.
 * **System Management:** Htop, Distrobox, Flatseal.
